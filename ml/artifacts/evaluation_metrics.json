@@ -1,0 +1,229 @@
+{
+  "version": "1.0.0",
+  "trained_at": "2026-12-03T13:05:12.929592+00:00",
+  "dataset": {
+    "path": "C:\\Users\\DELL\\Desktop\\AI network analysis\\ml\\datasets\\sample_network_traffic.csv",
+    "type": "canonical",
+    "total_rows": 3600,
+    "train_rows": 2880,
+    "test_rows": 720,
+    "features": [
+      "source_port",
+      "destination_port",
+      "packet_count",
+      "byte_count",
+      "duration_ms",
+      "bytes_per_packet",
+      "packets_per_second",
+      "bytes_per_second",
+      "log_byte_count",
+      "log_packet_count",
+      "is_privileged_port",
+      "is_auth_port",
+      "is_web_port",
+      "syn_flag",
+      "ack_flag",
+      "rst_flag",
+      "fin_flag",
+      "psh_flag",
+      "protocol_norm"
+    ]
+  },
+  "models": {
+    "random_forest": {
+      "algorithm": "RandomForestClassifier",
+      "accuracy": 1.0,
+      "precision_weighted": 1.0,
+      "recall_weighted": 1.0,
+      "f1_weighted": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "Normal",
+          "DoS",
+          "DDoS",
+          "Port Scanning",
+          "Brute Force",
+          "Suspicious Traffic"
+        ],
+        "matrix": [
+          [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            120,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            120
+          ]
+        ]
+      },
+      "per_class": {
+        "Normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "DoS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "DDoS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "Port Scanning": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "Brute Force": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "Suspicious Traffic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 720.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 720.0
+        }
+      },
+      "top_features": [
+        {
+          "feature": "bytes_per_packet",
+          "importance": 0.1226
+        },
+        {
+          "feature": "log_byte_count",
+          "importance": 0.1067
+        },
+        {
+          "feature": "byte_count",
+          "importance": 0.1011
+        },
+        {
+          "feature": "packet_count",
+          "importance": 0.0908
+        },
+        {
+          "feature": "fin_flag",
+          "importance": 0.0818
+        },
+        {
+          "feature": "log_packet_count",
+          "importance": 0.0639
+        },
+        {
+          "feature": "is_auth_port",
+          "importance": 0.0635
+        },
+        {
+          "feature": "duration_ms",
+          "importance": 0.0526
+        },
+        {
+          "feature": "bytes_per_second",
+          "importance": 0.0512
+        },
+        {
+          "feature": "rst_flag",
+          "importance": 0.0456
+        }
+      ]
+    },
+    "isolation_forest": {
+      "algorithm": "IsolationForest",
+      "contamination": 0.05,
+      "attack_detection_rate": 0.96,
+      "normal_false_alarm_rate": 0.0833,
+      "binary_precision": 0.9829,
+      "binary_recall": 0.96,
+      "binary_f1": 0.9713
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "Random Forest (Selected)",
+      "accuracy": 1.0,
+      "precision_weighted": 1.0,
+      "recall_weighted": 1.0,
+      "f1_weighted": 1.0
+    },
+    {
+      "model": "Decision Tree (Baseline)",
+      "accuracy": 1.0,
+      "precision_weighted": 1.0,
+      "recall_weighted": 1.0,
+      "f1_weighted": 1.0
+    },
+    {
+      "model": "Logistic Regression (Baseline)",
+      "accuracy": 1.0,
+      "precision_weighted": 1.0,
+      "recall_weighted": 1.0,
+      "f1_weighted": 1.0
+    }
+  ]
+}
